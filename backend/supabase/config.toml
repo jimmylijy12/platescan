@@ -1,0 +1,16 @@
+project_id = "platescan"
+
+[functions.analyze-food]
+# Intentionally false, not a placeholder: most users in this app never get a
+# real Supabase Auth session (Apple/Google sign-in are local-only here, only
+# email/password creates one), so gating on a user JWT would break scanning
+# for most of the install base. Abuse/cost is bounded instead by a per-device
+# daily cap in the function's own code (see analyze-food/index.ts and
+# migrations/0001_analyze_food_rate_limit.sql). The Dashboard's "Verify JWT
+# with legacy secret" toggle should also be OFF for this function, for the
+# same reason — the anon key trivially satisfies it anyway.
+verify_jwt = false
+
+[functions.delete-account]
+# Must be a real signed-in user's token — this deletes their own account.
+verify_jwt = true
